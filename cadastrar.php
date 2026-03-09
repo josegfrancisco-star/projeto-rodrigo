@@ -1,16 +1,29 @@
-<?php
+<?php 
 include 'config.php';
 
-$sql = "INSERT INTO produtos 
-(codigo,nome,marca,fabricante,validade,tipo,quantidade)
-VALUES 
-('$_POST[codigo]','$_POST[nome]','$_POST[marca]',
-'$_POST[fabricante]','$_POST[validade]',
-'$_POST[tipo]','$_POST[quantidade]')";
+if (
+    isset($_POST['nome'], $_POST['data'], $_POST['tipo'], $_POST['quantidade']) &&
+    !empty($_POST['nome']) &&
+    !empty($_POST['data']) &&
+    !empty($_POST['tipo']) &&
+    !empty($_POST['quantidade'])
+) {
 
-if ($conn->query($sql)) {
-    echo "Produto cadastrado!";
+    $nome = $conn->real_escape_string($_POST['nome']);
+    $data = $conn->real_escape_string($_POST['data']);
+    $tipo = $conn->real_escape_string($_POST['tipo']);
+    $quantidade = $conn->real_escape_string($_POST['quantidade']);
+
+    $sql = "INSERT INTO produtos (nome, validade, tipo, quantidade) 
+            VALUES ('$nome', '$data', '$tipo', '$quantidade')";
+
+    if ($conn->query($sql)) {
+        echo "Produto cadastrado!";
+    } else {
+        echo "Erro ao cadastrar!";
+    }
+
 } else {
-    echo "Erro!";
+    echo "Erro: Todos os campos são obrigatórios!";
 }
 ?>

@@ -1,5 +1,94 @@
-<form action="enviar_reset.php" method="POST">
-    Digite seu email:<br>
-    <input type="email" name="email" required>
-    <button type="submit">Enviar link</button>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esqueci a senha</title>
+    <style>
+        img{
+        width: 250px;
+        height: auto;
+        position: absolute;
+        left: 40%;
+    }
+        div{
+        position: absolute;
+        top: 56%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 30%;
+    }
+    input{
+        padding: 13px;
+        font-size: 13px;
+        border-radius: 15px;
+        width: 92%;
+    }
+        .enviar{
+        background-color: rgb(23, 23, 218);
+        border: none;
+        width: 100%;
+        padding: 10px 20px;
+        border-radius: 50px;
+        font-size: 100%;
+        color: white;
+        font-family: Arial, Helvetica, sans-serif;
+
+    }
+    .enviar:hover{
+        background-color: rgb(46, 46, 218);
+        cursor: pointer;
+    }
+    .btn{
+        position: fixed;
+        right: 3%;
+        background: transparent;
+        border: none;
+        font-size: 20px;
+        top: 10px;
+    }
+    .btn:hover{
+        cursor: pointer;
+    }
+    .h1{
+        color: rgb(23, 23, 218);
+        position: absolute;
+        top: 25%;
+        left: 58%;
+        transform: translate(-50%, -50%);
+        width: 30%;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .span{
+        color: rgb(255, 90, 0);
+        position: absolute;
+        top: 30%;
+        left: 61%;
+        transform: translate(-50%, -50%);
+        width: 30%;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    </style>
+</head>
+<body>
+   <button class="btn" onclick="history.back()">
+  ←
+   </button>
+
+<img src="logonome.png" alt="">
+
+<h1 class="h1">RECUPERAR</h1><br>
+<h1 class="span">SENHA</h1>
+
+<div>
+
+    <form action="enviar_reset.php" method="POST">
+    
+    <input type="email" placeholder="Digite seu email" name="email" required><br><br>
+
+    <button class="enviar" type="submit">Enviar link</button>
+
+</div>
 </form>
+</body>
+</html>
